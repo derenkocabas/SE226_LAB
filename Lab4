@@ -1,0 +1,50 @@
+users = {}
+item_count = {}
+
+num_users = int(input("Enter the number of users: "))
+
+for _ in range(num_users):
+    username = input("Enter username: ")
+    num_items = int(input("How many items? "))
+
+    items = []
+    for i in range(num_items)
+        item = input(f"Item {i+1}: ")
+        items.append(item)
+
+        if item in item_count:
+            item_count[item] += 1
+        else:
+            item_count[item] = 1
+
+    users[username] = items
+
+print ("\nUSER DATA:")
+for username, items in users.items():
+    print(username, "->", items)
+
+print ("\nCOMMON ITEMS:")
+common_found = False
+for item, count in item_count.items():
+    if count > 1:
+        print(item)
+        common_found = True
+if not common_found:
+    print("None")
+
+print("\nUNIQUE ITEMS:")
+unique_found = False
+for item, count in item_count.items():
+    if count == 1:
+        print(item)
+        unique_found = True
+if not unique_found:
+    print("None")
+
+max_count = max(item_count.values())
+
+print("\nMOST POPULAR ITEM(S):")
+for item, count in item_count.items():
+    if count == max_count:
+        print(item)
+
